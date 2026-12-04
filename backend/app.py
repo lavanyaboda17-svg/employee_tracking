@@ -12,7 +12,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 from db import run
 
-FRONTEND = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "frontend")
+FRONTEND = os.path.join(os.path.dirname(os.path.abspath(__file__)), "frontend")
 app = Flask(__name__, static_folder=FRONTEND, static_url_path="")
 app.secret_key = os.getenv("SECRET_KEY", "change-me-in-backend-.env")
 app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax", PERMANENT_SESSION_LIFETIME=timedelta(hours=12))
